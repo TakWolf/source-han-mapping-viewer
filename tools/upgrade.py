@@ -18,7 +18,7 @@ def _upgrade_fonts(font_style: str) -> None:
         version_info = json.loads(version_file_path.read_bytes())
         if version == version_info['version']:
             return
-    logger.info("Need upgrade fonts '{}' to version: '{}'", font_style, version)
+    logger.info('Need upgrade fonts {!r} to version: {!r}', font_style, version)
 
     download_dir = paths.CACHE_DIR.joinpath(repository_name, version)
     download_dir.mkdir(parents=True, exist_ok=True)
@@ -27,7 +27,7 @@ def _upgrade_fonts(font_style: str) -> None:
     asset_file_path = download_dir.joinpath(asset_file_name)
     asset_url = f'https://github.com/{repository_name}/releases/download/{version}R/02_{asset_file_name}'
     if not asset_file_path.exists():
-        logger.info("Start download: '{}'", asset_url)
+        logger.info('Start download: {!r}', asset_url)
         download_util.download_file(asset_url, asset_file_path)
     else:
         logger.info('Already downloaded: {!r}', str(asset_file_path))
@@ -51,18 +51,18 @@ def _upgrade_fonts(font_style: str) -> None:
             continue
 
         file_path.copy_into(fonts_dir)
-        logger.info("Copy: '{}'", file_path.name)
+        logger.info('Copy: {!r}', file_path.name)
 
     shutil.rmtree(asset_unzip_dir)
 
     ai0_file_name = f'AI0-SourceHan{font_style.capitalize()}'
     download_util.download_file(f'https://raw.githubusercontent.com/{repository_name}/{version}R/Resources/{ai0_file_name}', fonts_dir.joinpath(ai0_file_name))
-    logger.info("Downloaded: '{}'", ai0_file_name)
+    logger.info('Downloaded: {!r}', ai0_file_name)
 
     for language_flavor in manifest.LANGUAGE_FLAVORS:
         utf_file_name = f'utf32-{language_flavor}.map'
         download_util.download_file(f'https://raw.githubusercontent.com/{repository_name}/{version}R/Resources/{utf_file_name}', fonts_dir.joinpath(utf_file_name))
-        logger.info("Downloaded: '{}'", utf_file_name)
+        logger.info('Downloaded: {!r}', utf_file_name)
 
     version_info = {
         'version': version,
